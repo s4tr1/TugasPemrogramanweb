@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Startech.co — Innovative Digital Solutions</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">STARTECH.CO</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="btn btn-primary nav-cta" onclick="location.href='contact.php'">Get Started</button>
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNav()">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title">Innovative Digital<br />Solutions For<br />Modern Business</h1>
+          <p class="hero-sub">We design & build scalable web, mobile and cloud applications for ambitious companies.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="contact.php">Get Started</a>
+            <a class="btn btn-ghost" href="services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="neon-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES (summary) -->
+    <section id="services" class="section services-section">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Modern, responsive websites and web apps with performance-first approach.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>Mobile Applications</h3>
+            <p>iOS & Android apps with intuitive UX and native-grade performance.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>UI / UX Design</h3>
+            <p>Pixel-perfect design systems and design-to-development workflows.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">☁️</div>
+            <h3>Cloud Solutions</h3>
+            <p>Scalable cloud infra, CI/CD pipelines and cost optimized architectures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about-section">
+      <div class="container about-grid">
+        <div class="about-left">
+          <h2 class="section-title">About Us</h2>
+          <p>Startech.co is a forward-thinking technology partner helping businesses modernize and scale. We combine engineering excellence with elegant design to deliver products users love.</p>
+          <ul class="about-list">
+            <li>Trusted by enterprise clients</li>
+            <li>Cross-functional teams</li>
+            <li>Design-led engineering</li>
+          </ul>
+        </div>
+        <div class="about-right">
+          <div class="card team-hero">
+            <img src="https://i.pinimg.com/736x/77/40/c4/7740c42ff80e80cab457718231d3e0e6.jpg" alt="Team photo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section team-section">
+      <div class="container">
+        <h2 class="section-title">Leadership</h2>
+        <div class="team-grid">
+          <div class="team-card">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQGhQ71fWYkwVg/profile-displayphoto-shrink_800_800/B56ZQ7wIUNGoAc-/0/1736169261979?e=1762992000&v=beta&t=q8XUwpkrhXOx_xJOS7HzaBD5MsG2UVw2QFlO4hHdU_A" alt="Founder" />
+            <h4>Bintang Mars</h4>
+            <p>CEO & Co-Founder</p>
+          </div>
+          <div class="team-card">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQFmDn8z26GIeg/profile-displayphoto-shrink_400_400/B56ZdgTZ9IHEAk-/0/1749667389965?e=1762992000&v=beta&t=mnZO6or6NcV8xrJcLaRMeYFQCddhuj3386otWKRcPuo" alt="CTO" />
+            <h4>Asrya Amalia</h4>
+            <p>CTO</p>
+          </div>
+          <div class="team-card">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQEHC13ipuE00Q/profile-displayphoto-scale_400_400/B56ZlcqzzHG0Ag-/0/1758196350869?e=1762992000&v=beta&t=Yai1UrFSOoqokoyPqSttuv-RNyJECozebPss4hPERzk" alt="Design lead" />
+            <h4>Afif Ilham Ramadhani</h4>
+            <p>Design Lead</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <h2 class="section-title">What Clients Say</h2>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <p>“Startech transformed our platform — the product velocity and quality improved dramatically.”</p>
+            <strong>— CTO, Finovate</strong>
+          </div>
+          <div class="testi-card">
+            <p>“The team is professional and consistently delivers with excellence.”</p>
+            <strong>— Head of Product, RetailCo</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (short CTA) -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-title">Ready to build something great?</h2>
+          <p>Get in touch with us and let's discuss your project.</p>
+          <a class="btn btn-primary" href="contact.php">Contact Us</a>
+        </div>
+        <div class="contact-visual">
+          <div class="card subtle-card">
+            <h3>Office</h3>
+            <p>Malang — Indonesia</p>
+            <p>Email: hello@startech.co</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <strong>Startech.co</strong> — Tugas Pemrograman Web</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
