@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breeze Property</title>
+    <link href="src/output.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <style>
+      /* =====================================================
+         COMPLETE FIX - No Shaking, No Glitches
+         ===================================================== */
+      
+      * {
+        box-sizing: border-box;
+      }
+      
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: auto;
+      }
+      
+      body {
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+      }
+      
+      /* Disable all transforms except Swiper and spinner */
+      *:not(.animate-spin):not(.swiper-slide):not(.swiper-wrapper):not(.swiper-button-next):not(.swiper-button-prev):not(.swiper-pagination) {
+        transform: none !important;
+        will-change: auto !important;
+        animation: none !important;
+      }
+      
+      section, footer, #api-properties, #services, #testimonials, #contact-us {
+        transform: none !important;
+        position: relative;
+      }
+      
+      #properties-container {
+        min-height: 600px;
+      }
+      
+      /* Simple hover - no transform */
+      .property-card {
+        transition: box-shadow 0.2s ease;
+      }
+      
+      .property-card:hover {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 
+                    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      
+      img, iframe {
+        display: block;
+        transform: none !important;
+      }
+      
+      iframe {
+        border: 0;
+        width: 100%;
+        height: 500px;
+      }
+      
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      
+      .animate-spin {
+        animation: spin 1s linear infinite;
+        display: inline-block;
+      }
+      
+      .line-clamp-1 {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      
+      .swiper-button-next,
+      .swiper-button-prev {
+        z-index: 10;
+      }
+      
+      /* Only allow safe transitions */
+      a, button, .filter-btn {
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      
+    </style>
+  </head>
+  <body class="font-sans bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <header class="bg-gray-900 text-white sticky top-0 z-50">
+      <div class="container mx-auto flex justify-between items-center py-4 px-6">
+        <h1 class="text-2xl font-bold text-yellow-400">Breeze Property</h1>
+        <nav class="space-x-6 hidden md:block">
+          <a href="#home" class="hover:text-yellow-400">Home</a>
+          <a href="#about" class="hover:text-yellow-400">About</a>
+          <a href="#properties" class="hover:text-yellow-400">Properties</a>
+          <a href="#api-properties" class="hover:text-yellow-400">Live Properties</a>
+          <a href="#services" class="hover:text-yellow-400">Services</a>
+          <a href="#contact" class="hover:text-yellow-400">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+   <!-- Hero Section with Carousel -->
+<section id="home" class="relative">
+  <div class="swiper heroSwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide relative">
+        <img src="image/apartement.jpg" 
+             alt="Luxury Villa" 
+             class="w-full h-[600px] md:h-[700px] lg:h-screen object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent 
+                    flex flex-col justify-center items-center text-center text-white px-4">
+          <h2 class="text-3xl md:text-5xl font-bold">Find Your Dream Home</h2>
+          <p class="mt-4 text-base md:text-lg">Luxury, Comfort, and Elegance in One Place</p>
+          <a href="#api-properties" 
+             class="mt-6 bg-yellow-400 text-gray-900 font-semibold px-6 py-3 rounded-lg hover:bg-yellow-500">
+             Explore Live Properties
+          </a>
+        </div>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img src="image/modernhouse.jpg" 
+             alt="Modern House" 
+             class="w-full h-[600px] md:h-[700px] lg:h-screen object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent 
+                    flex flex-col justify-center items-center text-center text-white px-4">
+          <h2 class="text-3xl md:text-5xl font-bold">Modern & Stylish Homes</h2>
+          <p class="mt-4 text-base md:text-lg">The best properties curated for you</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img src="image/premium.jpg" 
+             alt="Luxury Apartment" 
+             class="w-full h-[600px] md:h-[700px] lg:h-screen object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent 
+                    flex flex-col justify-center items-center text-center text-white px-4">
+          <h2 class="text-3xl md:text-5xl font-bold">Premium Apartments</h2>
+          <p class="mt-4 text-base md:text-lg">Exclusive living for modern lifestyle</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next text-yellow-400"></div>
+    <div class="swiper-button-prev text-yellow-400"></div>
+  </div>
+</section>
+
+    <!-- About -->
+    <section id="about" class="py-16 bg-white">
+      <div class="container mx-auto grid md:grid-cols-2 gap-8 px-6 items-center">
+        <div>
+          <h3 class="text-3xl font-bold mb-4">About Us</h3>
+          <p class="text-gray-600">
+            Breeze Property adalah perusahaan properti terpercaya yang berkomitmen untuk menghadirkan hunian impian dengan kualitas terbaik. Kami tidak hanya menjual rumah atau apartemen, tetapi juga menghadirkan gaya hidup modern yang mewah dan nyaman.
+
+Dengan pengalaman bertahun-tahun di industri real estate, kami membantu klien dalam membeli, menjual, hingga menyewa properti dengan proses yang transparan, cepat, dan aman. Tim profesional kami siap memberikan konsultasi personal untuk memastikan setiap keputusan investasi Anda tepat dan menguntungkan.
+
+Visi kami adalah menjadi mitra properti yang selalu memberikan nilai lebih bagi klien, sementara misi kami adalah menghadirkan hunian yang tidak hanya indah dipandang, tetapi juga menjadi tempat terbaik untuk membangun masa depan.
+          </p>
+        </div>
+        <div>
+          <img src="image/breeze.png" class="rounded-lg shadow-lg" alt="Breeze Property">
+        </div>
+      </div>
+    </section>
+
+    <!-- Properties -->
+    <section id="properties" class="py-16 bg-gray-900 text-white">
+      <div class="container mx-auto px-6">
+        <h3 class="text-3xl font-bold mb-8 text-center">Featured Properties</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-gray-800 rounded-lg shadow hover:shadow-xl overflow-hidden">
+            <img src="image/villapremium.jpg" 
+                 alt="Modern Family Home" 
+                 class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h4 class="text-xl font-semibold">Modern Family Home</h4>
+            </div>
+          </div>
+          <div class="bg-gray-800 rounded-lg shadow hover:shadow-xl overflow-hidden">
+            <img src="image/luxury.jpg" 
+                 alt="Luxury Apartment" 
+                 class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h4 class="text-xl font-semibold">Luxury Apartment</h4>
+            </div>
+          </div>
+          <div class="bg-gray-800 rounded-lg shadow hover:shadow-xl overflow-hidden">
+            <img src="image/Villa.jpg" 
+                 alt="Suburban House" 
+                 class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h4 class="text-xl font-semibold">Suburban House</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API PROPERTIES -->
+<section id="api-properties" class="py-16 bg-gray-100">
+  <div class="container mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-4 text-center">Live Properties</h3>
+    <p class="text-center text-gray-600 mb-8">
+      Real-time property listings fetched from our API
+    </p>
+
+    <!-- Filter Buttons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-8">
+      <button data-type="all" 
+              class="filter-btn bg-yellow-400 text-gray-900 font-semibold px-6 py-2 rounded-lg hover:bg-yellow-500">
+        All Properties
+      </button>
+      <button data-type="house" 
+              class="filter-btn bg-gray-800 text-white font-semibold px-6 py-2 rounded-lg hover:bg-gray-700">
+        Houses
+      </button>
+      <button data-type="apartment" 
+              class="filter-btn bg-gray-800 text-white font-semibold px-6 py-2 rounded-lg hover:bg-gray-700">
+        Apartments
+      </button>
+      <button data-type="villa" 
+              class="filter-btn bg-gray-800 text-white font-semibold px-6 py-2 rounded-lg hover:bg-gray-700">
+        Villas
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading" class="hidden text-center py-12">
+      <div class="animate-spin inline-block w-12 h-12 border-4 border-yellow-400 border-t-transparent rounded-full"></div>
+      <p class="mt-4 text-gray-600 font-semibold">Loading properties...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="error" 
+         class="hidden bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg mb-6">
+    </div>
+
+    <!-- Properties Grid Container -->
+    <div id="properties-container" 
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    </div>
+  </div>
+</section>
+
+    <!-- Services -->
+<section id="services" class="py-16 bg-white">
+  <div class="container mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-8 text-center">Our Services</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-xl text-center">
+        <h4 class="text-xl font-semibold mb-3">Property Sales</h4>
+        <p class="text-gray-600">
+          Dapatkan properti impian Anda dengan harga terbaik dan proses yang mudah.
+        </p>
+      </div>
+      <div class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-xl text-center">
+        <h4 class="text-xl font-semibold mb-3">Property Rental</h4>
+        <p class="text-gray-600">
+          Temukan tempat tinggal ideal untuk disewa, sesuai dengan kebutuhan Anda.
+        </p>
+      </div>
+      <div class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-xl text-center">
+        <h4 class="text-xl font-semibold mb-3">Consultation</h4>
+        <p class="text-gray-600">
+          Konsultasi gratis bersama ahli properti untuk investasi yang tepat.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-16 bg-gray-900 text-white">
+  <div class="container mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-8 text-center">What Our Clients Say</h3>
+    
+    <div class="swiper testimonialSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+            <p class="text-gray-300 italic mb-4">
+              "Breeze Property membantu saya menemukan rumah impian dengan proses yang sangat mudah dan cepat. Pelayanannya luar biasa!"
+            </p>
+            <h4 class="font-bold text-yellow-400">- Sarah Johnson</h4>
+            <p class="text-sm text-gray-400">Homeowner</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+            <p class="text-gray-300 italic mb-4">
+              "Tim yang profesional dan responsif. Saya sangat puas dengan investasi properti saya bersama Breeze Property."
+            </p>
+            <h4 class="font-bold text-yellow-400">- Michael Chen</h4>
+            <p class="text-sm text-gray-400">Investor</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+            <p class="text-gray-300 italic mb-4">
+              "Pengalaman terbaik dalam membeli apartemen. Breeze Property sangat membantu dari awal hingga akhir!"
+            </p>
+            <h4 class="font-bold text-yellow-400">- Emily Davis</h4>
+            <p class="text-sm text-gray-400">Apartment Owner</p>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination mt-6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact-us" class="py-16 bg-gray-900 text-white">
+  <div class="container mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-8 text-center">Contact Us</h3>
+    
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <div>
+        <h4 class="text-xl font-semibold mb-4 text-yellow-400">Get in Touch</h4>
+        <p class="text-gray-300 mb-4">
+          Hubungi kami untuk informasi lebih lanjut tentang properti kami. 
+          Tim kami siap membantu Anda dengan konsultasi terbaik.
+        </p>
+        <ul class="space-y-3 text-gray-300">
+          <li>📍 Alamat: Villa Bukit Tidar Blok A5 no 20</li>
+          <li>📞 Telepon: +62 813-5904-4701</li>
+          <li>📧 Email: info@breezeproperty.com</li>
+        </ul>
+      </div>
+
+      <form action="#" method="POST" class="bg-gray-800 p-6 rounded-lg shadow space-y-4">
+        <div>
+          <label for="name" class="block text-gray-300 font-semibold">Nama</label>
+          <input type="text" id="name" name="name" 
+                 class="w-full mt-2 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-2 focus:ring-yellow-400 focus:outline-none" 
+                 placeholder="Masukkan nama Anda" required>
+        </div>
+        <div>
+          <label for="email" class="block text-gray-300 font-semibold">Email</label>
+          <input type="email" id="email" name="email" 
+                 class="w-full mt-2 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-2 focus:ring-yellow-400 focus:outline-none" 
+                 placeholder="Masukkan email Anda" required>
+        </div>
+        <div>
+          <label for="message" class="block text-gray-300 font-semibold">Pesan</label>
+          <textarea id="message" name="message" rows="4" 
+                    class="w-full mt-2 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-2 focus:ring-yellow-400 focus:outline-none" 
+                    placeholder="Tulis pesan Anda di sini..." required></textarea>
+        </div>
+        <button type="submit" 
+                class="w-full bg-yellow-400 text-gray-900 font-semibold px-6 py-3 rounded-lg hover:bg-yellow-500">
+          Kirim Pesan
+        </button>
+      </form>
+    </div>
+
+    <div class="rounded-lg shadow overflow-hidden">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!3m2!1sid!2sid!4v1759380000015!5m2!1sid!2sid!6m8!1m7!1sZs7izGwtfMXxJ0G290ntsg!2m2!1d-7.940125423201827!2d112.5830604903889!3f55.377649978315446!4f-14.179163562256463!5f0.7820865974627469" 
+        width="100%" 
+        height="500" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+    <!-- Footer -->
+<footer id="contact" class="bg-black text-white py-10">
+  <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <h4 class="font-bold text-lg mb-2 text-yellow-400">Breeze Property</h4>
+      <p class="text-gray-400">Villa Bukit Tidar Blok A5 No 20</p>
+      <p class="text-gray-400">Email: info@breezeproperty</p>
+      <p class="text-gray-400">Phone: +62 81359044701</p>
+    </div>
+
+    <div>
+      <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+      <ul class="space-y-2 text-gray-400">
+        <li><a href="#home" class="hover:text-yellow-400">Home</a></li>
+        <li><a href="#about" class="hover:text-yellow-400">About</a></li>
+        <li><a href="#properties" class="hover:text-yellow-400">Properties</a></li>
+        <li><a href="#api-properties" class="hover:text-yellow-400">Live Properties</a></li>
+        <li><a href="#services" class="hover:text-yellow-400">Services</a></li>
+        <li><a href="#contact-us" class="hover:text-yellow-400">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+      <div class="flex space-x-4 text-gray-400">
+        <a href="#" target="_blank" class="hover:text-yellow-400">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" 
+               class="w-6 h-6" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 
+                     1.366.062 2.633.35 3.608 1.325.975.975 
+                     1.263 2.242 1.325 3.608.058 1.266.07 
+                     1.646.07 4.85s-.012 3.584-.07 4.85c-.062 
+                     1.366-.35 2.633-1.325 3.608-.975.975-2.242 
+                     1.263-3.608 1.325-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.35-3.608-1.325-.975-.975-1.263-2.242-1.325-3.608C2.175 
+                     15.747 2.163 15.367 2.163 12s.012-3.584.07-4.85c.062-1.366.35-2.633 
+                     1.325-3.608C4.533 2.583 5.8 2.295 7.166 2.233 8.432 2.175 
+                     8.812 2.163 12 2.163zm0 1.687c-3.155 0-3.517.012-4.746.07-.998.046-1.538.213-1.893.37-.477.185-.82.407-1.18.767-.36.36-.582.703-.767 
+                     1.18-.157.355-.324.895-.37 1.893-.058 1.229-.07 1.591-.07 
+                     4.746s.012 3.517.07 4.746c.046.998.213 1.538.37 
+                     1.893.185.477.407.82.767 1.18.36.36.703.582 1.18.767.355.157.895.324 
+                     1.893.37 1.229.058 1.591.07 4.746.07s3.517-.012 
+                     4.746-.07c.998-.046 1.538-.213 1.893-.37.477-.185.82-.407 
+                     1.18-.767.36-.36.582-.703.767-1.18.157-.355.324-.895.37-1.893.058-1.229.07-1.591.07-4.746s-.012-3.517-.07-4.746c-.046-.998-.213-1.538-.37-1.893-.185-.477-.407-.82-.767-1.18-.36-.36-.703-.582-1.18-.767-.355-.157-.895-.324-1.893-.37-1.229-.058-1.591-.07-4.746-.07zm0 
+                     3.919a5.919 5.919 0 110 11.838 5.919 5.919 0 010-11.838zm0 
+                     9.75a3.831 3.831 0 100-7.662 3.831 3.831 0 000 7.662zm6.406-10.845a1.44 
+                     1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/>
+          </svg>
+        </a>
+
+        <a href="#" target="_blank" class="hover:text-yellow-400">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" 
+               class="w-6 h-6" viewBox="0 0 24 24">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 
+                     4.48 4.48 0 00-7.86 3v1A10.66 
+                     10.66 0 013 4s-4 9 5 13a11.64 
+                     11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 
+                     4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+          </svg>
+        </a>
+
+        <a href="#" target="_blank" class="hover:text-yellow-400">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" 
+               class="w-6 h-6" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a2.974 2.974 0 00-2.094-2.106C19.602 
+                     3.5 12 3.5 12 3.5s-7.602 0-9.404.58a2.974 2.974 0 00-2.094 
+                     2.106A31.36 31.36 0 000 12a31.36 31.36 0 00.502 
+                     5.814 2.974 2.974 0 002.094 2.106C4.398 
+                     20.5 12 20.5 12 20.5s7.602 0 9.404-.58a2.974 
+                     2.974 0 002.094-2.106A31.36 31.36 0 0024 12a31.36 
+                     31.36 0 00-.502-5.814zM9.75 15.02V8.98L15.5 
+                     12l-5.75 3.02z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="text-center text-gray-500 mt-6">
+    © 2025 Breeze Property. All Rights Reserved.
+  </div>
+</footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- INLINE JavaScript - PASTI JALAN! -->
+    <script>
+      console.log('🏠 JavaScript Loading...');
+      
+      // API Config
+      const API_CONFIG = {
+        endpoint: 'http://localhost:3000/properties',
+        limit: 6
+      };
+      
+      // Property Details
+      const propertyDetails = [
+        { price: 'Rp.450,000,000,00', location: 'Araya Land, MLG', beds: 3, baths: 2, sqft: '2,400' },
+        { price: 'Rp.500,000,000,00', location: 'BSD, JKT', beds: 4, baths: 3, sqft: '3,200' },
+        { price: 'Rp.875,000,000,00', location: 'Citraland Tidar, MLG', beds: 2, baths: 2, sqft: '1,800' },
+        { price: 'Rp.1,227,864,000,00', location: 'Podomoro Penthouse, BALI', beds: 3, baths: 2.5, sqft: '2,800' },
+        { price: 'Rp.887,265,000,00', location: 'Ciputra Apartment, SBY', beds: 4, baths: 3, sqft: '3,500' },
+        { price: 'Rp.788,000,000,00', location: 'Villa Bukit Tidar, MLG', beds: 3, baths: 2, sqft: '2,600' }
+      ];
+      
+      // Fetch Properties
+      async function fetchProperties() {
+        console.log('Fetching properties...');
+        const loadingEl = document.getElementById('loading');
+        const errorEl = document.getElementById('error');
+        const containerEl = document.getElementById('properties-container');
+
+        try {
+          loadingEl.classList.remove('hidden');
+          errorEl.classList.add('hidden');
+          containerEl.innerHTML = '';
+          
+          const response = await fetch(`${API_CONFIG.endpoint}?_limit=${API_CONFIG.limit}`);
+          
+          if (!response.ok) {
+            throw new Error(`HTTP Error! Status: ${response.status}`);
+          }
+
+          const data = await response.json();
+          console.log('Data received:', data);
+          
+          loadingEl.classList.add('hidden');
+          renderProperties(data);
+          
+        } catch (error) {
+          console.error('Error:', error);
+          loadingEl.classList.add('hidden');
+          errorEl.classList.remove('hidden');
+          errorEl.textContent = `Failed to load properties: ${error.message}`;
+        }
+      }
+      
+      // Render Properties
+      function renderProperties(properties) {
+        console.log('Rendering properties...');
+        const container = document.getElementById('properties-container');
+        let html = '';
+        
+        properties.forEach((property, index) => {
+          const detail = propertyDetails[index];
+          
+          html += `
+            <div class="property-card bg-white rounded-lg shadow-lg overflow-hidden">
+              <div class="relative">
+                <img src="${property.thumbnailUrl}" 
+                     alt="${property.title}" 
+                     class="w-full h-64 object-cover"
+                     loading="lazy">
+                <div class="absolute top-4 right-4 bg-yellow-400 text-gray-900 font-bold px-4 py-2 rounded-lg shadow-lg">
+                  ${detail.price}
+                </div>
+              </div>
+              
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-1">
+                  ${property.title}
+                </h3>
+                
+                <p class="text-gray-600 flex items-center mb-4">
+                  <svg class="w-4 h-4 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span class="truncate">${detail.location}</span>
+                </p>
+                
+                <div class="flex justify-between text-gray-700 text-sm border-t pt-4">
+                  <div class="flex items-center">
+                    <span>${detail.beds} Beds</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span>${detail.baths} Baths</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span>${detail.sqft} sqft</span>
+                  </div>
+                </div>
+                
+                <button onclick="alert('Property Details Coming Soon!')" 
+                        class="mt-4 w-full bg-gray-900 text-white font-semibold py-3 rounded-lg hover:bg-gray-800">
+                  View Details
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        
+        container.innerHTML = html;
+        console.log('Properties rendered successfully!');
+      }
+      
+      // Filter Function
+      function filterProperties(type) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.remove('bg-yellow-400', 'text-gray-900');
+          btn.classList.add('bg-gray-800', 'text-white');
+        });
+        
+        event.target.classList.remove('bg-gray-800', 'text-white');
+        event.target.classList.add('bg-yellow-400', 'text-gray-900');
+        
+        console.log('Filtering by:', type);
+        fetchProperties();
+      }
+      
+      // Initialize
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('✅ DOM Ready - Starting fetch...');
+        
+        // Fetch properties
+        fetchProperties();
+        
+        // Setup filter buttons
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            filterProperties(btn.dataset.type);
+          });
+        });
+        
+        // Hero Carousel
+        new Swiper(".heroSwiper", {
+          loop: true,
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+          },
+          pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+          },
+          navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+          },
+        });
+
+        // Testimonial Carousel
+        new Swiper(".testimonialSwiper", {
+          loop: true,
+          autoplay: {
+            delay: 4000,
+            disableOnInteraction: false,
+          },
+          pagination: {
+            el: ".testimonialSwiper .swiper-pagination",
+            clickable: true,
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

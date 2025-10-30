@@ -1,0 +1,70 @@
+{
+  "properties": [
+    {
+      "id": 1,
+      "title": "Modern Luxury Home in Beverly Hills",
+      "imageUrl": "image/apartement.jpg",
+      "price": "Rp.450,000,000,00",
+      "location": "Araya Land, MLG",
+      "beds": 3,
+      "baths": 2,
+      "sqft": "2,400",
+      "type": "apartment"
+    },
+    {
+      "id": 2,
+      "title": "Contemporary Apartment in Manhattan",
+      "imageUrl": "image/modernhouse.jpg",
+      "price": "$Rp.500,000,000,00",
+      "location": "BSD, JKT",
+      "beds": 4,
+      "baths": 3,
+      "sqft": "3,200",
+      "type": "house"
+    },
+    {
+      "id": 3,
+      "title": "Classic Villa in Austin",
+      "imageUrl": "image/Villa.jpg",
+      "price": "$Rp.875,000,000,00",
+      "location": "Citraland Tidar, MLG",
+      "beds": 2,
+      "baths": 2,
+      "sqft": "1,800",
+      "type": "villa"
+    },
+    {
+      "id": 4,
+      "title": "Beachfront Podomoro Penthouse",
+      "imageUrl": "image/premium.jpg",
+      "price": "Rp.1,227,864,000,00",
+      "location": "Podomoro Penthouse, BALI",
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": "2,800",
+      "type": "house"
+    },
+    {
+      "id": 5,
+      "title": "Urban Loft in San Francisco",
+      "imageUrl": "image/luxury.jpg",
+      "price": "$Rp.887,265,000,00",
+      "location": "Ciputra Apartment, SBY",
+      "beds": 4,
+      "baths": 3,
+      "sqft": "3,500",
+      "type": "apartment"
+    },
+    {
+      "id": 6,
+      "title": "Suburban House in Seattle",
+      "imageUrl": "image/villapremium.jpg",
+      "price": "Rp.788,000,000,00",
+      "location": "Villa Bukit Tidar, MLG",
+      "beds": 3,
+      "baths": 2,
+      "sqft": "2,600",
+      "type": "villa"
+    }
+  ]
+}
